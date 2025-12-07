@@ -1,0 +1,17 @@
+rax was modified
+old value = 1
+new value = 6(the number of bytes printed)
+
+rcx was modified
+old value = 0
+new value = 4198427 (syscall stores the return address in this before performing the syscall and it doesn't restore the original value. Note: 4198427 is just 0x40101b in decimal)
+
+rip was modified
+old value = 0x401019 <_start+25>
+new value = 0x40101b <_start+27> (this is the instruction pointer and it just moved to next line)
+
+r11 was modified
+old value = 0
+new value = 770(syscall stores the Rflags in this before performing the syscall and doesn't restore the original value)
+
+the other regs remained the same.

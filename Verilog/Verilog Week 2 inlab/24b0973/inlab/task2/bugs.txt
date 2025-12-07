@@ -1,0 +1,8 @@
+1.) in ShiftReg1, ShiftReg has been incorrectly given type of a wire instead of a reg.
+
+2.) There is a logical error, as the bitshifting is done in the opposite direction as intended.
+
+3.) we're using continuious assignment via assign for shiftreg even thought its a reg and NOT a wire which is not allowed.
+
+4.) because we havent enclosed the line "shiftReg <= {shiftReg[2:0], din};" in a else clause it will get executed even when rst = 1. and since the execution is parallel instead of shiftReg becomeing 0000, it becomes xxx0 or xxx1 depending on the value of din (because initially ShiftReg = xxxx)
+    thus basically the reseting is not occuring properly because of the missing else clause and so we have to and an else clause to fix the error.
